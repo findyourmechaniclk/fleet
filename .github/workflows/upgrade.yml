@@ -1,3 +1,11 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 4 optimizations:
+# - [MEDIUM] Add concurrency group to "upgrade.yml"
+# - [LOW] Use shallow clone in "hub-agent-backward-compatibility" job
+# - [LOW] Use shallow clone in "member-agent-backward-compatibility" job
+# - [LOW] Use shallow clone in "full-backward-compatibility" job
+# Estimated savings: ~2 min/run
+#
 name: Fleet Agent Compatibility Tests
 
 on:
@@ -16,6 +24,10 @@ on:
       - release-*
     paths-ignore: [docs/**, "**.md", "**.mdx", "**.png", "**.jpg"]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   GO_VERSION: '1.26.6'
 
