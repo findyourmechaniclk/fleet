@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       beforeTagOrCommit:
-        description: 'The tag or commit to build the before upgrade version of the Fleet agents from; if not specified, the latest tag will be used'     
+        description: 'The tag or commit to build the before upgrade version of the Fleet agents from; if not specified, the latest tag will be used'    
         required: false
   pull_request:
     branches:
@@ -49,6 +49,12 @@ jobs:
           # Fetch the history of all branches and tags.
           # This is needed for the test suite to switch between releases.
           fetch-depth: 0
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
 
       - name: Move Docker data directory to /mnt
         # The default storage device on GitHub-hosted runners is running low during e2e tests.
@@ -155,6 +161,12 @@ jobs:
           # This is needed for the test suite to switch between releases.
           fetch-depth: 0
 
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
+
       - name: Move Docker data directory to /mnt
         # The default storage device on GitHub-hosted runners is running low during e2e tests.
         # Moving Docker data directory to /mnt which has more space and is backed by a larger
@@ -259,6 +271,12 @@ jobs:
           # Fetch the history of all branches and tags.
           # This is needed for the test suite to switch between releases.
           fetch-depth: 0
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
 
       - name: Move Docker data directory to /mnt
         # The default storage device on GitHub-hosted runners is running low during e2e tests.
